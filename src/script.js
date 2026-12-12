@@ -11,11 +11,10 @@ function resetDom() {
 }
 
 btnMenu.addEventListener("click", () => {
-  navbarList.classList.remove("hidden", "translate-x-full");
+  navbarList.classList.remove("translate-x-full");
   navbarList.classList.add("inline-block", "w-2/5", "translate-x-0");
   btnMenu.classList.add("hidden");
   overlay.classList.remove("hidden");
-  console.log(navbarList.className);
 });
 
 window.addEventListener("load", () => {
