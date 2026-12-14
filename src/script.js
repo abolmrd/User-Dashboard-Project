@@ -2,6 +2,8 @@ const btnMenu = document.getElementById("menu-btn");
 const navbarList = document.getElementById("navbar-list");
 const overlay = document.getElementById("overlay");
 const closeBtn = document.getElementById("close-menu");
+const darkModeBtn = document.getElementById("dark-mode-btn");
+const htmlTag = document.getElementById("html-tag");
 const bodyTag = document.body;
 
 // reset Dom
@@ -42,5 +44,32 @@ window.addEventListener("resize", () => {
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && navbarList.classList.contains("open")) {
     closeMenu();
+  }
+});
+
+// dark mode
+
+darkModeBtn.addEventListener("click", (e) => {
+  htmlTag.classList.toggle("dark");
+  if (htmlTag.classList.contains("dark")) {
+    darkModeBtn.innerHTML = `
+    <i class="fa-solid fa-sun"></i>
+    `;
+  } else {
+    darkModeBtn.innerHTML = `
+    <i class="fa-solid fa-moon"></i>
+    `;
+  }
+  const colorMode = htmlTag.classList.contains("dark") ? "dark" : "light";
+  localStorage.setItem("colorMode", colorMode);
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  const colorMode = localStorage.getItem("colorMode");
+  if (colorMode === "dark") {
+    htmlTag.classList.add("dark");
+    darkModeBtn.innerHTML = `
+    <i class="fa-solid fa-sun"></i>
+    `;
   }
 });
