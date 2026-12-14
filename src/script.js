@@ -3,23 +3,20 @@ const navbarList = document.getElementById("navbar-list");
 const overlay = document.getElementById("overlay");
 
 // reset Dom
-function resetDom() {
+function closeMenu() {
   navbarList.classList.add("translate-x-full");
-  navbarList.classList.remove("inline-block", "w-2/5", "translate-x-0");
+  navbarList.classList.remove("inline-block", "translate-x-0");
   btnMenu.classList.remove("hidden");
   overlay.classList.add("hidden");
 }
 
 btnMenu.addEventListener("click", () => {
   navbarList.classList.remove("translate-x-full");
-  navbarList.classList.add("inline-block", "w-2/5", "translate-x-0");
+  navbarList.classList.add("inline-block", "translate-x-0");
   btnMenu.classList.add("hidden");
   overlay.classList.remove("hidden");
 });
 
-window.addEventListener("load", () => {
-  resetDom();
-});
 overlay.addEventListener("click", () => {
-  resetDom();
+  closeMenu();
 });
